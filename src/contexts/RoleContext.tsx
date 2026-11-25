@@ -13,7 +13,7 @@ const RoleContext = createContext<RoleContextType | undefined>(undefined);
 export const RoleProvider = ({ children }: { children: ReactNode }) => {
   const location = useLocation();
   const navigate = useNavigate();
-  const [role, setRoleState] = useState<Role>("systems");
+  const [role, setRoleState] = useState<Role>("cybersecurity");
 
   // Helper to extract role from pathname, hash, and window location
   const getRoleFromPathname = (path: string): Role => {

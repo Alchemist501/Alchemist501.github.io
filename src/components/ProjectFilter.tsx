@@ -25,57 +25,7 @@ interface Project {
 }
 
 const projects: Project[] = [
-  // 1. Systems Engineering Projects
-  {
-    title: "Low-Latency Exchange Matching Engine",
-    description: "A high-performance financial market infrastructure engine built from scratch in C++, demonstrating systems-level design, real-time data pipelines, and rigorous software engineering.",
-    tech: ["C++", "REST API", "WebSockets", "GoogleTest", "CMake"],
-    category: "systems",
-    github: "https://github.com/Alchemist501/Exchange-Matching-Engine",
-    image: "/assets/Projects/MatchingEngine.jpg",
-    metrics: [
-      "Designed and implemented a modular limit order book engine supporting order matching, trade execution, and real-time market data dissemination",
-      "Built REST API and WebSocket communication layers enabling concurrent client integration and live data streaming",
-      "Engineered optimized data structures for low-latency, high-throughput transaction handling under heavy load",
-      "Achieved full test coverage with GoogleTest: unit tests covering matching logic, edge cases, and system reliability",
-      "Maintained structured technical documentation throughout — architecture diagrams, API specs, and test plans"
-    ],
-    impact: "End-to-end market infrastructure system handling real-time order flow with sub-millisecond processing design, validated through automated test suites"
-  },
-  {
-    title: "Configurable Cache Performance Simulator",
-    description: "A systems-level simulation tool for analyzing memory hierarchy behavior across varying cache configurations — bridging computer architecture theory with practical performance engineering.",
-    tech: ["C++", "CMake", "Python", "Computer Architecture"],
-    category: "systems",
-    github: "https://github.com/Alchemist501/Cache-Simulator",
-    image: "/assets/Projects/CacheSimulator.jpg",
-    metrics: [
-      "Built a configurable cache simulator supporting multiple mapping strategies (direct, set-associative, fully associative), replacement policies (LRU, FIFO, Random), and write policies",
-      "Designed modular software components to simulate cache behavior, collect hit/miss metrics, and generate comparative analytical reports across workloads",
-      "Implemented robust input validation, debugging workflows, and automated performance analysis pipelines",
-      "Used Python for data processing and visualization of cache performance metrics across configurations"
-    ],
-    impact: "Demonstrated deep understanding of memory hierarchy trade-offs with a tool capable of benchmarking real workload patterns against configurable hardware parameters"
-  },
-
-  {
-    title: "Biosignals — Distributed Disaster Early Warning System",
-    description: "A web-based ML system that ingests animal behavioral data from distributed sources and flags anomalies predictive of natural disasters — a full-stack distributed data pipeline.",
-    tech: ["Python", "Flask", "JavaScript", "HTML/CSS", "ML Models"],
-    category: "systems",
-    github: "https://github.com/Alchemist501/Biosignals-DisasterPrediction",
-    image: "/assets/Projects/BioSignals.gif",
-    demo: "/assets/Projects/BioSignals.mp4",
-    metrics: [
-      "Built a full-stack web application processing animal behavior data streams through ML models to generate disaster probability predictions",
-      "Designed the backend data pipeline: ingestion → preprocessing → model inference → prediction output, deployable as a web service",
-      "Collaborated in a 4-member cross-functional team, contributing to both ML model integration and Flask backend",
-      "Structured codebase into modular components: data, models, web app, and documentation layers for maintainability"
-    ],
-    impact: "Team project demonstrating real-world application of distributed data pipelines and ML inference in a public-safety context"
-  },
-
-  // 2. Cybersecurity Projects
+  // 1. Cybersecurity Projects (Top Priority)
   {
     title: "AWS IAM Policy Security Analyzer",
     description: "A production-grade static analysis engine for AWS IAM policies — detecting privilege escalation paths, misconfigurations, and compliance gaps with zero cloud dependency.",
@@ -138,7 +88,6 @@ const projects: Project[] = [
     ],
     impact: "Completed realistic SOC analyst workflows across multiple attack categories — malware, phishing, and RCE — building practical defensive security muscle memory"
   },
-
   {
     title: "Cascade-Guard — Propagation-Based Fake News Detection",
     description: "A Graph Attention Network classifier that detects fake news by analyzing how it spreads — not what it says — catching coordinated bot-driven disinformation campaigns that bypass NLP-only detectors.",
@@ -155,23 +104,40 @@ const projects: Project[] = [
     impact: "~89.5% classification accuracy on UPFD benchmark; graph-based approach catches coordinated inauthentic behavior invisible to content-only classifiers"
   },
 
-  // 3. AI/ML Engineering Projects
+  // 2. Systems Engineering Projects
   {
-    title: "Cascade-Guard — Graph Neural Network for Disinformation Detection",
-    description: "A state-of-the-art fake news classifier using Graph Attention Networks and BERT embeddings to analyze social media propagation behavior — going beyond text to model coordinated inauthentic activity.",
-    tech: ["Python", "PyTorch Geometric", "BERT", "GAT", "NetworkX", "matplotlib"],
-    category: "ai",
-    github: "https://github.com/Alchemist501/Cascade-Guard",
-    image: "/assets/Projects/CascadeGuard.jpg",
+    title: "Low-Latency Exchange Matching Engine",
+    description: "A high-performance financial market infrastructure engine built from scratch in C++, demonstrating systems-level design, real-time data pipelines, and rigorous software engineering.",
+    tech: ["C++", "REST API", "WebSockets", "GoogleTest", "CMake"],
+    category: "systems",
+    github: "https://github.com/Alchemist501/Exchange-Matching-Engine",
+    image: "/assets/Projects/MatchingEngine.jpg",
     metrics: [
-      "Designed a graph-based ML pipeline where each news propagation tree is modeled as a graph: user nodes encoded with 768-dimensional BERT embeddings of historical tweet behavior, edges representing retweet relationships",
-      "Implemented Graph Attention Network (GAT) with learned attention weights to identify which spreader profiles most strongly indicate synthetic amplification",
-      "Fine-tuned model on UPFD benchmark dataset (PolitiFact + GossipCop) — achieving ~89.5% test accuracy",
-      "Built end-to-end pipeline: graph construction → BERT embedding generation → GAT training → binary classification (real/fake)",
-      "Produced visualization suite: propagation tree NetworkX plots (real vs. fake shape comparison) + training/validation loss and accuracy curves"
+      "Designed and implemented a modular limit order book engine supporting order matching, trade execution, and real-time market data dissemination",
+      "Built REST API and WebSocket communication layers enabling concurrent client integration and live data streaming",
+      "Engineered optimized data structures for low-latency, high-throughput transaction handling under heavy load",
+      "Achieved full test coverage with GoogleTest: unit tests covering matching logic, edge cases, and system reliability",
+      "Maintained structured technical documentation throughout — architecture diagrams, API specs, and test plans"
     ],
-    impact: "~89.5% test accuracy; demonstrates graph-based behavioral modeling as a superior alternative to purely content-based fake news classifiers"
+    impact: "End-to-end market infrastructure system handling real-time order flow with sub-millisecond processing design, validated through automated test suites"
   },
+  {
+    title: "Configurable Cache Performance Simulator",
+    description: "A systems-level simulation tool for analyzing memory hierarchy behavior across varying cache configurations — bridging computer architecture theory with practical performance engineering.",
+    tech: ["C++", "CMake", "Python", "Computer Architecture"],
+    category: "systems",
+    github: "https://github.com/Alchemist501/Cache-Simulator",
+    image: "/assets/Projects/CacheSimulator.jpg",
+    metrics: [
+      "Built a configurable cache simulator supporting multiple mapping strategies (direct, set-associative, fully associative), replacement policies (LRU, FIFO, Random), and write policies",
+      "Designed modular software components to simulate cache behavior, collect hit/miss metrics, and generate comparative analytical reports across workloads",
+      "Implemented robust input validation, debugging workflows, and automated performance analysis pipelines",
+      "Used Python for data processing and visualization of cache performance metrics across configurations"
+    ],
+    impact: "Demonstrated deep understanding of memory hierarchy trade-offs with a tool capable of benchmarking real workload patterns against configurable hardware parameters"
+  },
+
+  // 3. AI/ML Engineering Projects
   {
     title: "Aggrow — AI-Powered Agricultural Decision System",
     description: "A full-stack AI assistant helping farmers make data-driven decisions on crop selection, fertilization, and disease management — with multilingual support for real-world accessibility.",
@@ -283,26 +249,23 @@ export const ProjectFilter = ({ theme = "dark", onInteraction, layout = "grid" }
   // Load identity configurations from config registry
   const config = SPECIALIZATIONS[role];
 
-  // Scope project visibility to the active role track
+  // Unified project list strictly prioritized for Cybersecurity first, followed by Systems and AI
   const filteredProjects = useMemo(() => {
-    return projects.filter(p => {
-      if (role === "systems") return p.category === "systems";
-      if (role === "cybersecurity") return p.category === "security";
-      return p.category === "ai";
-    });
-  }, [role]);
+    const priority: Record<string, number> = { security: 0, systems: 1, ai: 2 };
+    return [...projects].sort((a, b) => (priority[a.category] ?? 3) - (priority[b.category] ?? 3));
+  }, []);
 
-  // Flagship Featured Project mapping
+  // Flagship Featured Project: AWS IAM Policy Security Analyzer
   const featuredProject = useMemo(() => {
-    return filteredProjects.find(p => p.title === config.featuredProjectTitle) || filteredProjects[0];
-  }, [role, config, filteredProjects]);
+    return filteredProjects.find(p => p.title.includes("IAM") || p.category === "security") || filteredProjects[0];
+  }, [filteredProjects]);
 
-  // 5 Major Projects mapping
+  // Major Projects (top prioritized projects for carousel)
   const majorProjectsList = useMemo(() => {
-    return filteredProjects.filter(p => config.majorProjectTitles.includes(p.title));
-  }, [role, config, filteredProjects]);
+    return filteredProjects.filter(p => p.title !== featuredProject.title).slice(0, 5);
+  }, [featuredProject, filteredProjects]);
 
-  // Remaining Projects for the Collapsible view
+  // Remaining Projects for the Collapsible Archive view
   const remainingProjectsList = useMemo(() => {
     return filteredProjects.filter(p => p.title !== featuredProject.title && !majorProjectsList.some(m => m.title === p.title));
   }, [featuredProject, majorProjectsList, filteredProjects]);

@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Home } from "lucide-react";
+import { useAvatarGuide } from "@/contexts/AvatarContext";
 
 interface TerminalProps {
   onCommand: (command: string) => void;
@@ -27,6 +28,7 @@ const fileSystem: Record<string, string[]> = {
 };
 
 export const Terminal = ({ onCommand, zIndex = 40, onFocus, onResize }: TerminalProps) => {
+  const { startTour, isMuted, toggleMute } = useAvatarGuide();
   const [input, setInput] = useState("");
   const [history, setHistory] = useState<string[]>([
     "Welcome to CyberSec Terminal v2.0",
@@ -45,7 +47,7 @@ export const Terminal = ({ onCommand, zIndex = 40, onFocus, onResize }: Terminal
   const terminalRef = useRef<HTMLDivElement>(null);
 
   const sections = ["about", "projects", "skills", "achievements", "experience", "contact"];
-  const availableCommands = ["help", "ls", "cd", "pwd", "about", "projects", "skills", "achievements", "experience", "contact", "blog", "clear"];
+  const availableCommands = ["help", "avatar", "ls", "cd", "pwd", "about", "projects", "skills", "achievements", "experience", "contact", "blog", "clear"];
 
   // Binary animation effect
   useEffect(() => {
@@ -59,6 +61,9 @@ export const Terminal = ({ onCommand, zIndex = 40, onFocus, onResize }: Terminal
   const commands = {
     help: () => [
       "Available commands:",
+      "  avatar tour  - Launch AI Co-Pilot guided tour",
+      "  avatar mute  - Mute voice narration",
+      "  avatar unmute- Unmute voice narration",
       "  ls           - List contents of current directory",
       "  cd <path>    - Navigate to a directory (use '..' to go up)",
       "  pwd          - Print current directory",
@@ -171,6 +176,26 @@ export const Terminal = ({ onCommand, zIndex = 40, onFocus, onResize }: Terminal
       setCurrentDir(`~/${cmd}`);
       setHistory((prev) => [...prev, `Navigating to ${cmd}...`]);
       onCommand(cmd);
+    } else if (cmd === "avatar") {
+      const sub = args[0];
+      if (sub === "tour") {
+        startTour();
+        setHistory((prev) => [...prev, "Launching AI Co-Pilot guided tour..."]);
+      } else if (sub === "mute") {
+        if (!isMuted) toggleMute();
+        setHistory((prev) => [...prev, "AI voice narration muted."]);
+      } else if (sub === "unmute") {
+        if (isMuted) toggleMute();
+        setHistory((prev) => [...prev, "AI voice narration unmuted."]);
+      } else {
+        setHistory((prev) => [
+          ...prev,
+          "Usage: avatar [tour | mute | unmute | help]",
+          "  avatar tour   - Start guided walkthrough",
+          "  avatar mute   - Silence voice narration",
+          "  avatar unmute - Enable voice narration",
+        ]);
+      }
     } else if (cmd === "blog") {
       setHistory((prev) => [...prev, "Navigating to blog..."]);
       const isProf = window.location.hash.includes("/professional");

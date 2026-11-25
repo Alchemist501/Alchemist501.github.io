@@ -5,6 +5,8 @@ import { ResumeDialog } from "@/components/ResumeDialog";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { useRole } from "@/contexts/RoleContext";
 import { Bitmoji } from "@/components/Bitmoji";
+import { AiAvatar } from "@/components/avatar/AiAvatar";
+import { useAvatarGuide } from "@/contexts/AvatarContext";
 import { useState, useEffect, useMemo } from "react";
 import { Slider } from "@/components/ui/slider";
 import {
@@ -50,6 +52,16 @@ export const LightPortfolio = () => {
   const { role } = useRole();
   const styles = skillRoleStyles[role] || skillRoleStyles.systems;
   const [skillsAnimateKey, setSkillsAnimateKey] = useState(0);
+  const { registerNavigator } = useAvatarGuide();
+
+  // Register avatar navigator for Light Mode
+  useEffect(() => {
+    const unregister = registerNavigator((sectionId: string) => {
+      const target = sectionId === "network" ? "home" : sectionId;
+      scrollToSection(target);
+    });
+    return unregister;
+  }, [registerNavigator]);
 
   const orderedSkills = useMemo(() => {
     return SKILLS_DATA[role] || SKILLS_DATA.systems;
@@ -395,7 +407,7 @@ export const LightPortfolio = () => {
             transition={{ delay: 0.2, duration: 0.6 }}
             className="flex justify-center"
           >
-            <Bitmoji />
+            <AiAvatar mode="hero" />
           </motion.div>
         </div>
       </section>
@@ -908,6 +920,8 @@ export const LightPortfolio = () => {
           <p className="text-gray-400 text-sm md:text-base font-sans font-medium">© 2025 SIYA P P. All rights reserved.</p>
         </div>
       </footer>
+      {/* Docked AI Guide when scrolled */}
+      {scrolled && <AiAvatar mode="docked" />}
     </div >
   );
 };
