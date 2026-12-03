@@ -15,6 +15,10 @@ import {
   Terminal,
   FlaskConical,
   ScrollText,
+  Folder,
+  FolderOpen,
+  ArrowLeft,
+  ChevronRight,
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import profilePhoto from "@/assets/profile-photo.jpg";
@@ -27,7 +31,7 @@ import {
   HudSectionId,
   SECURITY_PLATFORMS,
 } from "@/data/portfolioHudData";
-import { BlogPost } from "@/lib/blog";
+import { BlogPost, groupBlogsBySeries } from "@/lib/blog";
 import { ResumeDialog } from "@/components/ResumeDialog";
 
 interface SectionOverlayPanelProps {
@@ -42,9 +46,17 @@ export const SectionOverlayPanel = ({
   onClose,
 }: SectionOverlayPanelProps) => {
   const [projectFilter, setProjectFilter] = useState<"all" | "security" | "systems" | "ai">("all");
+  const [selectedFolder, setSelectedFolder] = useState<string | null>(null);
   const [contactMsg, setContactMsg] = useState("");
   const [contactEmail, setContactEmail] = useState("");
   const [submitted, setSubmitted] = useState(false);
+
+  useEffect(() => {
+    setSelectedFolder(null);
+  }, [section]);
+
+  const blogFolders = groupBlogsBySeries(blogs);
+  const activeFolder = blogFolders.find((f) => f.name === selectedFolder) ?? null;
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -532,74 +544,166 @@ export const SectionOverlayPanel = ({
               <div className="space-y-5">
                 <div className="flex items-center justify-between gap-3">
                   <div>
-                    <h2 className="text-xl font-bold text-white">
-                      Technical Write-ups &amp; Blog ({blogs.length})
-                    </h2>
-                    <p className="text-xs text-zinc-400 mt-0.5">
-                      Vulnerability research, SSRF analysis, and Advent of Cyber walkthroughs.
-                    </p>
+                    {activeFolder ? (
+                      <div className="flex items-center gap-3">
+                        <button
+                          type="button"
+                          onClick={() => setSelectedFolder(null)}
+                          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-xs font-mono text-zinc-200 transition-colors"
+                        >
+                          <ArrowLeft className="w-3.5 h-3.5" />
+                          Folders
+                        </button>
+                        <div>
+                          <h2 className="text-xl font-bold text-white flex items-center gap-2">
+                            <FolderOpen className="w-5 h-5 text-emerald-400" />
+                            {activeFolder.name}
+                          </h2>
+                          <p className="text-xs text-zinc-400 mt-0.5">
+                            {activeFolder.posts.length}{" "}
+                            {activeFolder.posts.length === 1 ? "Article" : "Articles"}
+                          </p>
+                        </div>
+                      </div>
+                    ) : (
+                      <>
+                        <h2 className="text-xl font-bold text-white">
+                          Technical Write-ups &amp; Blog ({blogFolders.length} Folders)
+                        </h2>
+                        <p className="text-xs text-zinc-400 mt-0.5">
+                          Select a folder to explore vulnerability research, SSRF analysis, and Advent of Cyber walkthroughs.
+                        </p>
+                      </>
+                    )}
                   </div>
                   <Link
-                    to="/blog"
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/30 font-mono text-xs text-emerald-300 transition-colors"
+                    to={
+                      activeFolder
+                        ? `/blog/series/${encodeURIComponent(activeFolder.name)}`
+                        : "/blog"
+                    }
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/30 font-mono text-xs text-emerald-300 transition-colors shrink-0"
                   >
                     Full Blog View
                     <ExternalLink className="w-3.5 h-3.5" />
                   </Link>
                 </div>
 
-                <div className="grid sm:grid-cols-2 gap-4">
-                  {blogs.map((post) => (
-                    <Link
-                      key={post.slug}
-                      to={`/blog/${post.slug}`}
-                      className="rounded-xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/10 hover:border-emerald-400/35 transition-all group overflow-hidden flex flex-col"
-                    >
-                      {post.coverImage && (
-                        <div className="aspect-video w-full bg-black/50 overflow-hidden border-b border-white/10">
-                          <img
-                            src={post.coverImage}
-                            alt={post.title}
-                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                          />
-                        </div>
-                      )}
-                      <div className="p-4 flex-1 flex flex-col justify-between">
-                        <div>
-                          <div className="flex items-center justify-between gap-2 mb-1.5">
-                            <span className="font-mono text-[10px] text-emerald-400 flex items-center gap-1">
-                              <BookOpen className="w-3 h-3" />
-                              {post.series || "Security Research"}
-                            </span>
-                            <span className="font-mono text-[10px] text-zinc-500">
-                              {new Date(post.date).toLocaleDateString()}
-                            </span>
+                {!activeFolder ? (
+                  <div className="grid sm:grid-cols-2 gap-4">
+                    {blogFolders.map((folder) => (
+                      <button
+                        key={folder.name}
+                        type="button"
+                        onClick={() => setSelectedFolder(folder.name)}
+                        className="text-left rounded-xl bg-white/[0.03] hover:bg-white/[0.07] border border-white/10 hover:border-emerald-400/40 transition-all group overflow-hidden flex flex-col"
+                      >
+                        {folder.coverImage ? (
+                          <div className="relative aspect-video w-full bg-black/50 overflow-hidden border-b border-white/10">
+                            <img
+                              src={folder.coverImage}
+                              alt={folder.name}
+                              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            />
+                            <div className="absolute top-2.5 left-2.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-black/75 backdrop-blur-sm border border-emerald-400/30 font-mono text-[10px] text-emerald-300">
+                              <Folder className="w-3 h-3" />
+                              {folder.posts.length}{" "}
+                              {folder.posts.length === 1 ? "Article" : "Articles"}
+                            </div>
                           </div>
-                          <h3 className="text-sm font-semibold text-white group-hover:text-emerald-300 transition-colors">
-                            {post.title}
-                          </h3>
-                          {post.excerpt && (
-                            <p className="text-xs text-zinc-300 mt-1.5 line-clamp-2 leading-relaxed">
-                              {post.excerpt}
-                            </p>
-                          )}
-                        </div>
-                        {post.tags && post.tags.length > 0 && (
-                          <div className="flex flex-wrap gap-1 mt-3">
-                            {post.tags.slice(0, 3).map((tag) => (
-                              <span
-                                key={tag}
-                                className="px-2 py-0.5 rounded bg-white/[0.05] font-mono text-[10px] text-zinc-400"
-                              >
-                                #{tag}
-                              </span>
-                            ))}
+                        ) : (
+                          <div className="relative aspect-video w-full bg-gradient-to-br from-emerald-500/10 via-black/40 to-cyan-500/10 overflow-hidden border-b border-white/10 flex items-center justify-center">
+                            <Folder className="w-12 h-12 text-emerald-400/50 group-hover:scale-110 group-hover:text-emerald-300/70 transition-all duration-300" />
+                            <div className="absolute top-2.5 left-2.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-black/75 backdrop-blur-sm border border-emerald-400/30 font-mono text-[10px] text-emerald-300">
+                              <Folder className="w-3 h-3" />
+                              {folder.posts.length}{" "}
+                              {folder.posts.length === 1 ? "Article" : "Articles"}
+                            </div>
                           </div>
                         )}
-                      </div>
-                    </Link>
-                  ))}
-                </div>
+                        <div className="p-4 flex-1 flex flex-col justify-between w-full">
+                          <div className="flex items-start justify-between gap-2">
+                            <div className="flex items-center gap-2">
+                              <Folder className="w-4 h-4 text-emerald-400 shrink-0 group-hover:hidden" />
+                              <FolderOpen className="w-4 h-4 text-emerald-300 shrink-0 hidden group-hover:block" />
+                              <h3 className="text-base font-semibold text-white group-hover:text-emerald-300 transition-colors">
+                                {folder.name}
+                              </h3>
+                            </div>
+                            <ChevronRight className="w-4 h-4 text-zinc-500 group-hover:text-emerald-300 group-hover:translate-x-0.5 transition-all shrink-0 mt-0.5" />
+                          </div>
+                          <p className="text-xs text-zinc-400 mt-2 font-mono">
+                            {folder.posts.length}{" "}
+                            {folder.posts.length === 1 ? "write-up" : "write-ups"} · Click to open folder
+                          </p>
+                        </div>
+                      </button>
+                    ))}
+                  </div>
+                ) : activeFolder.posts.length === 0 ? (
+                  <div className="rounded-xl bg-white/[0.03] border border-white/10 p-8 text-center">
+                    <FolderOpen className="w-8 h-8 text-emerald-400/60 mx-auto mb-2" />
+                    <p className="text-sm text-zinc-300 font-medium">
+                      No write-ups posted in {activeFolder.name} yet.
+                    </p>
+                    <p className="text-xs text-zinc-500 mt-1 font-mono">
+                      Add markdown files in src/blogs/aoc2026/ to publish here.
+                    </p>
+                  </div>
+                ) : (
+                  <div className="grid sm:grid-cols-2 gap-4">
+                    {activeFolder.posts.map((post) => (
+                      <Link
+                        key={post.slug}
+                        to={`/blog/${post.slug}`}
+                        className="rounded-xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/10 hover:border-emerald-400/35 transition-all group overflow-hidden flex flex-col"
+                      >
+                        {post.coverImage && (
+                          <div className="aspect-video w-full bg-black/50 overflow-hidden border-b border-white/10">
+                            <img
+                              src={post.coverImage}
+                              alt={post.title}
+                              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            />
+                          </div>
+                        )}
+                        <div className="p-4 flex-1 flex flex-col justify-between">
+                          <div>
+                            <div className="flex items-center justify-between gap-2 mb-1.5">
+                              <span className="font-mono text-[10px] text-emerald-400 flex items-center gap-1">
+                                <BookOpen className="w-3 h-3" />
+                                {post.series || "General"}
+                              </span>
+                              <span className="font-mono text-[10px] text-zinc-500">
+                                {new Date(post.date).toLocaleDateString()}
+                              </span>
+                            </div>
+                            <h3 className="text-sm font-semibold text-white group-hover:text-emerald-300 transition-colors">
+                              {post.title}
+                            </h3>
+                            {post.excerpt && (
+                              <p className="text-xs text-zinc-300 mt-1.5 line-clamp-2 leading-relaxed">
+                                {post.excerpt}
+                              </p>
+                            )}
+                          </div>
+                          {post.tags && post.tags.length > 0 && (
+                            <div className="flex flex-wrap gap-1 mt-3">
+                              {post.tags.slice(0, 3).map((tag) => (
+                                <span
+                                  key={tag}
+                                  className="px-2 py-0.5 rounded bg-white/[0.05] font-mono text-[10px] text-zinc-400"
+                                >
+                                  #{tag}
+                                </span>
+                              ))}
+                            </div>
+                          )}
+                        </div>
+                      </Link>
+                    ))}
+                  </div>
+                )}
               </div>
             )}
 

@@ -7,6 +7,7 @@ import { ThemeProvider } from "@/contexts/ThemeContext";
 import { RoleProvider } from "@/contexts/RoleContext";
 import { AvatarProvider } from "@/contexts/AvatarContext";
 import { ThemeRoute } from "@/components/ThemeRoute";
+import { HiddenViewerStats } from "@/components/hud/HiddenViewerStats";
 import Index from "./pages/Index";
 import Blog from "./pages/Blog";
 import BlogSeries from "./pages/BlogSeries";
@@ -25,6 +26,7 @@ const App = () => (
         <HashRouter>
           <RoleProvider>
             <AvatarProvider>
+              <HiddenViewerStats />
               <Routes>
                 {/* Primary Entry Points & Pages */}
                 <Route path="/" element={<Index />} />

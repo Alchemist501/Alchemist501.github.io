@@ -31,7 +31,14 @@ export const LeftHudNav = ({
         <div className="font-mono text-[10px] tracking-[0.18em] uppercase text-emerald-400">
           CYBERSECURITY // HUD
         </div>
-        <h1 className="font-['Space_Grotesk',sans-serif] text-[40px] font-bold tracking-[0.04em] mt-1.5 leading-none whitespace-pre text-transparent [-webkit-text-stroke:1.75px_rgba(255,255,255,0.95)] drop-shadow-[0_0_16px_rgba(16,185,129,0.5)]">
+        <h1
+          onClick={(e) => {
+            if (e.detail === 3) {
+              window.dispatchEvent(new Event("toggle-hidden-stats"));
+            }
+          }}
+          className="select-none font-['Space_Grotesk',sans-serif] text-[40px] font-bold tracking-[0.04em] mt-1.5 leading-none whitespace-pre text-transparent [-webkit-text-stroke:1.75px_rgba(255,255,255,0.95)] drop-shadow-[0_0_16px_rgba(16,185,129,0.5)]"
+        >
           SIYA  P P
         </h1>
         <p className="text-xs text-zinc-400 mt-1">

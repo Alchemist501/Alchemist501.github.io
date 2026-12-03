@@ -13,6 +13,7 @@ import { LeftHudNav } from "@/components/hud/LeftHudNav";
 import { RightHudWidgets } from "@/components/hud/RightHudWidgets";
 import { SectionOverlayPanel } from "@/components/hud/SectionOverlayPanel";
 import { BlogPost, getBlogs } from "@/lib/blog";
+import { HOME_VIEW_KEY, trackPageView } from "@/lib/analytics";
 
 const ROUTE_TO_SECTION: Record<string, HudSectionId> = {
   "/about": "about",
@@ -54,6 +55,7 @@ const Index = () => {
 
   // Load markdown blog posts for the Blog HUD widget & overlay
   useEffect(() => {
+    trackPageView(HOME_VIEW_KEY);
     let mounted = true;
     getBlogs()
       .then((posts) => {

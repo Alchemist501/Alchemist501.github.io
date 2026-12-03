@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useParams, Link, useLocation } from "react-router-dom";
 import { getBlogBySlug, BlogPost as BlogPostType } from "@/lib/blog";
+import { getBlogViewKey, trackPageView } from "@/lib/analytics";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { motion } from "framer-motion";
@@ -18,6 +19,7 @@ const BlogPost = () => {
     useEffect(() => {
         if (slug) {
             getBlogBySlug(slug).then(setBlog);
+            trackPageView(getBlogViewKey(slug));
         }
     }, [slug]);
 

@@ -18,14 +18,27 @@ export interface BlogPost {
   series?: string;
 }
 
+const FOLDER_SERIES_MAP: Record<string, string> = {
+  aoc2026: 'Advent of Cyber 2026',
+};
+
+const DEFAULT_FOLDERS: Record<string, { coverImage?: string }> = {
+  'Advent of Cyber 2026': {
+    coverImage: "/images/Blogs/Aoc'2026/AOC'2026.png",
+  },
+};
+
 export const getBlogs = async (): Promise<BlogPost[]> => {
-  const modules = import.meta.glob('/src/blogs/*.md', { query: '?raw', import: 'default' });
+  const modules = import.meta.glob('/src/blogs/**/*.md', { query: '?raw', import: 'default' });
   const blogs: BlogPost[] = [];
 
   for (const path in modules) {
     const content = await modules[path]();
     const { data, content: markdownContent } = matter(content as string);
-    const slug = path.split('/').pop()?.replace('.md', '') || '';
+    const relativeParts = path.replace('/src/blogs/', '').split('/');
+    const slug = relativeParts[relativeParts.length - 1]?.replace('.md', '') || '';
+    const parentFolder = relativeParts.length > 1 ? relativeParts[0] : undefined;
+    const inferredSeries = parentFolder ? FOLDER_SERIES_MAP[parentFolder] || parentFolder : undefined;
 
     blogs.push({
       slug,
@@ -36,7 +49,7 @@ export const getBlogs = async (): Promise<BlogPost[]> => {
       coverImage: data.coverImage,
       headerImage: data.headerImage,
       tags: data.tags || [],
-      series: data.series,
+      series: data.series || inferredSeries,
     });
   }
 
@@ -46,4 +59,41 @@ export const getBlogs = async (): Promise<BlogPost[]> => {
 export const getBlogBySlug = async (slug: string): Promise<BlogPost | null> => {
   const blogs = await getBlogs();
   return blogs.find((blog) => blog.slug === slug) || null;
+};
+
+export interface BlogFolder {
+  name: string;
+  posts: BlogPost[];
+  coverImage?: string;
+}
+
+export const groupBlogsBySeries = (blogs: BlogPost[]): BlogFolder[] => {
+  const folderMap = new Map<string, BlogFolder>();
+
+  Object.entries(DEFAULT_FOLDERS).forEach(([folderName, defaults]) => {
+    folderMap.set(folderName, {
+      name: folderName,
+      posts: [],
+      coverImage: defaults.coverImage,
+    });
+  });
+
+  blogs.forEach((blog) => {
+    const folderName = blog.series || 'General';
+    const existing = folderMap.get(folderName);
+    if (existing) {
+      existing.posts.push(blog);
+      if (!existing.coverImage && blog.coverImage) {
+        existing.coverImage = blog.coverImage;
+      }
+    } else {
+      folderMap.set(folderName, {
+        name: folderName,
+        posts: [blog],
+        coverImage: blog.coverImage,
+      });
+    }
+  });
+
+  return Array.from(folderMap.values());
 };

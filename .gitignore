@@ -39,3 +39,4 @@ logs/
 *.bak
 .turbo/
 *.mp4
+!public/assets/*.mp4
