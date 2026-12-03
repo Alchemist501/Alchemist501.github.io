@@ -19,7 +19,7 @@ export const trackPageView = async (key: string): Promise<void> => {
   if (sessionStorage.getItem(sessionKey)) return;
 
   try {
-    const res = await fetch(`${BASE_URL}/hit/${NAMESPACE}/${key}`);
+    const res = await fetch(`${BASE_URL}/hit/${NAMESPACE}-${key}`);
     if (res.ok) {
       sessionStorage.setItem(sessionKey, "1");
     }
@@ -30,7 +30,7 @@ export const trackPageView = async (key: string): Promise<void> => {
 
 export const getPageViews = async (key: string): Promise<number> => {
   try {
-    const res = await fetch(`${BASE_URL}/get/${NAMESPACE}/${key}`);
+    const res = await fetch(`${BASE_URL}/get/${NAMESPACE}-${key}`);
     if (res.status === 404) return 0;
     if (!res.ok) return 0;
     const data = await res.json();
